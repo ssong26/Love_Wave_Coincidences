@@ -1,0 +1,4 @@
+missing parts 0
+boxes 3577 cells 1076333 evaluated 2163303 cpu seconds 11694
+groups {'2': 1918, '1': 470, '0': 1189} curvature {'-2': 1959, '0': 1618} flag {'0': 3577} smallest widths [0.0014999999999999944, 0.003124999999999989, 0.009999999999999953]
+ALL PARTS TILED BY VERIFIED BOXES

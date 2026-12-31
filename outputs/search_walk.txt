@@ -1,0 +1,1 @@
+n=940740 starts 92 ok 32 ratioM 5.1e-08 ratio_a 9.37e-11 maxdist 5.65 maxamp 0.000485 hist 341247 335556 15680 42596 1793 203868 0 0 0 0

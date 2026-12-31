@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{condition}[theorem]{Condition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\W}{\mathcal W}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+\title{At most five coincidences of the fundamental Love-wave speeds of nearby two-layer profiles in an explicit parameter region}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+Two elastic layers of squared shear speeds $a<b<1$ and thicknesses $h,l$ lie on a half-space of shear speed one, all of density one. We ask at how many frequencies two such profiles can have the same fundamental Love-wave phase speed. For $1/20\le a\le 1/5$, $1/4\le b\le 1/2$, $1/5\le l/h\le 3/5$ we prove that every profile has a neighbourhood in which any two distinct profiles agree at no more than five frequencies, counted with multiplicity. Five is attained in this region by pairs that are arbitrarily close. It follows that six frequencies determine such a profile locally. The proof reduces the count to the signs of two Wronskians of the four parameter sensitivities and to a bound for the number of zeros of a third. These facts are verified for all wavenumbers and all profiles of the region by a computation with rigorous error bounds. The result concerns nearby profiles only, and no size of the neighbourhoods is given. Whether two distant profiles can agree at six frequencies remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Love waves are horizontally polarised surface waves in layered ground. The speed of the fundamental mode depends on frequency, and this dependence is used to infer the layering. A basic question is how many frequencies are needed to tell two profiles apart. For two layers on a half-space it is posed as problem PC-90966 of Physics Commons \cite{PC}: can two distinct profiles have the same fundamental speeds at six frequencies?
+
+A \emph{profile} is $P=(a,b,h,l)$ with $0<a<b<1$ and $h,l>0$. The shear modulus $m$ equals $a$ for depths in $(0,h)$, $b$ in $(h,h+l)$ and $1$ below; the density is one. For a wavenumber $k>0$ let $w>0$ be the fundamental mode, that is the positive square-integrable solution of
+\begin{equation}\label{ode}
+-(mw')'+k^2mw=\omega^2w,\qquad w'(0)=0,
+\end{equation}
+with $w$ and $mw'$ continuous. Its phase speed is $c=\omega/k$. The speeds depend on $\omega$; write $c_P(\omega)$.
+
+\begin{theorem}\label{main}
+Let
+\[
+K=\Bigl\{(a,b,h,l):\ \tfrac1{20}\le a\le\tfrac15,\ \tfrac14\le b\le\tfrac12,\ \tfrac15\le \tfrac lh\le\tfrac35,\ h>0\Bigr\}.
+\]
+Every $P_0\in K$ has a neighbourhood $U$ in the set of all profiles such that for any two distinct $P,Q\in U$ the function $c_Q-c_P$ has at most five zeros on $(0,\infty)$, counted with multiplicity. Consequently there is $\delta>0$ such that the same bound holds for all distinct profiles $P,Q$ with $P\in K$, $h_P=1$ and $|P-Q|<\delta$.
+\end{theorem}
+Multiplying all lengths by one factor only rescales the frequency, so $h_P=1$ is no restriction.
+
+\begin{theorem}\label{sharp}
+Let $P_0=(0.107,\,0.325,\,1,\,0.307)$, which lies in $K$, and
+\[\gamma=(0.001999646,\ 1,\ 0.3656568741,\ 0.0404183164).\]
+For all sufficiently small $t>0$ the profiles $P_0+t\gamma$ and $P_0-t\gamma$ have equal fundamental speeds at exactly five frequencies. For $t=10^{-3}$ they have equal speeds at five or more frequencies.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+Let $P\in K$ and let $\omega_1,\dots,\omega_6$ be distinct positive frequencies. The derivative at $P$ of the map $P\mapsto(c_P(\omega_1),\dots,c_P(\omega_6))$ has rank four. In the neighbourhood $U$ of Theorem~\ref{main} the map is injective.
+\end{corollary}
+
+The proofs of both theorems are computer-assisted. What the computer has to verify is stated in Condition~\ref{H} and in Section~\ref{sec:sharp}.
+
+\paragraph{Relation to earlier work.} Recovery of a layered medium from Love waves is studied in \cite{HGIR}, and numerical sensitivities of Love-wave speeds to layer parameters in \cite{Dalton}. The following is known about PC-90966. Zhang and Cui \cite{ZC1} gave pairs with five coincidences and showed that nine frequencies suffice generically. In \cite{ZC2} they proved that certain ratios of sensitivities are monotone, which gives a single-crossing criterion; we use two facts from that paper. Ma \cite{Ma} proved a bound of 492750 coincidences for all pairs. Xie \cite{Xie} proved the bound five for pairs near a common limiting profile with $l=0$, and showed that it is attained there for suitable $b$. Our result is of the same local kind, but for an explicit region of profiles whose two thicknesses are comparable. The limiting profiles in \cite{Xie} have $l=0$ and do not belong to $K$, and the proofs are different. We have not found Theorem~\ref{main} in the literature or among the submissions to the problem.
+
+\paragraph{Idea of the proof.} The difference of the speeds of two nearby profiles is close to a combination of the four sensitivities, that is the derivatives of $u=c^2$ in $a,b,h,l$. By repeated division and Rolle's theorem, the number of zeros of such a combination is at most three plus the number of zeros of the Wronskian of all four, provided that the Wronskians of the first one, two and three functions have no zero. In $K$ the four-function Wronskian has at most two zeros. This gives five. The passage from the derivative to a true pair needs care for large wavenumbers, where one sensitivity is exponentially small.
+
+\paragraph{Limits.} The theorem does not treat pairs that are far apart, and it gives no value of $\delta$. It says nothing about profiles that are not close to $K$. The bounds of $K$ were chosen for the computation and have no other meaning.
+
+\section{Sensitivities and Wronskians}\label{sec:sens}
+
+\subsection{Coincidences at fixed wavenumber}
+Let $u=u(k;P)=c^2$ as a function of the wavenumber. By \cite[Section 2]{ZC2}, $u$ is a smooth function of $(k,P)$ with values in $(a,1)$ and the fundamental mode is unique. By \eqref{ode}, $\omega^2=k^2u$ is a critical value of $\int(mw'^2+k^2mw^2)/\int w^2$, all integrals over the half-line. Hence
+\begin{equation}\label{dom}
+\frac{d(\omega^2)}{dk}=\frac{2k\int mw^2}{\int w^2}>0 ,
+\end{equation}
+since the variation of $w$ does not contribute. Also $\omega\to0$ as $k\to0$ and $\omega\to\infty$ as $k\to\infty$, because $a<u<1$. So $\omega_P(k)=k\sqrt{u(k;P)}$ has a smooth inverse $k_P(\omega)$ with positive derivative.
+
+\begin{lemma}\label{count}
+The zeros of $c_Q-c_P$ in $\omega$ and the zeros of $u(\cdot;Q)-u(\cdot;P)$ in $k$ correspond under $k=k_P(\omega)$, with the same multiplicities.
+\end{lemma}
+\begin{proof}
+As $c=\omega/k$, $c_Q-c_P$ is a smooth negative function times $k_Q-k_P$. With $k=k_P(\omega)$ we have $\omega_Q(k)-\omega_P(k)=\omega_Q(k_P(\omega))-\omega_Q(k_Q(\omega))$, a smooth positive function times $k_P-k_Q$. Finally $\omega_Q(k)-\omega_P(k)$ is a smooth positive function times $u(k;Q)-u(k;P)$. The change of variable $\omega\mapsto k_P(\omega)$ has positive derivative.
+\end{proof}
+
+\subsection{Formulas}
+Put
+\[
+x=u-a,\quad d=\sqrt{1-u},\quad p=kh\sqrt{x/a},\quad z=1/k,\quad q=-mw'/k .
+\]
+Normalise $w=1$ at the top of the half-space; there $q=d$. At height $t$ above it, in the lower layer,
+\begin{equation}\label{lower}
+w=\cosh\tau+\frac dB\sinh\tau,\quad q=d\cosh\tau+B\sinh\tau,\quad \tau=\frac{ktB}{b},\quad B^2=b(b-u).
+\end{equation}
+For $u>b$ these are trigonometric functions; the expressions are entire in $B^2$, and $u=b$ is not special. Let $w_1,q_1$ be the values at the interface of the layers. In the upper layer $w$ is proportional to $\cos(p\,y/h)$, $y$ the depth, and positivity requires $0<p<\pi/2$. Continuity gives the secular equation $\sqrt{ax}\,\sin p\;w_1=\cos p\;q_1$. For $h=1$, with $s=p^2$, $S(s)=\sin\sqrt s/\sqrt s$, $C(s)=\cos\sqrt s$, it reads
+\begin{equation}\label{sec}
+a\,s\,z\,S(s)\,w_1-C(s)\,q_1=0 .
+\end{equation}
+
+\begin{lemma}\label{sens}
+Let $M=\int_0^\infty w^2$. At fixed $k$,
+\[
+M\partial_au=\varphi_a,\quad M\partial_bu=\varphi_b,\quad M\partial_hu=-\varphi_h,\quad M\partial_lu=-\varphi_l,
+\]
+where
+\[
+\varphi_a=\int_{\rm upper}\Bigl(w^2+\frac{q^2}{a^2}\Bigr),\quad
+\varphi_b=\int_{\rm lower}\Bigl(w^2+\frac{q^2}{b^2}\Bigr),\quad
+\varphi_h=xw_1^2+\frac{q_1^2}a,\quad
+\varphi_l=(1-b)\Bigl(1+\frac{d^2}b\Bigr)
+\]
+are positive. For $h=1$,
+\begin{equation}\label{fa}
+\frac{\varphi_a}{\varphi_h}=\frac{u+(a-x)S(s)C(s)}{2ax}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $a$ and $b$ differentiate the quotient for $k^2u$ in the modulus and use $w'=-kq/m$. For the thicknesses, increasing $h$ (or $l$) by $\eta$ inserts a slab of thickness $\eta$ and modulus $m=a$ (or $b$) directly above the lower end of the corresponding layer. Consider $N(w)=\int(mw'^2+k^2mw^2-k^2uw^2)$, which vanishes and is critical at the mode of the old profile. In the slab continue $w$ with slope $w'$, so that $w$ and $mw'$ stay continuous. Below the slab add $w'\eta\,\zeta$ to $w$, where $\zeta$ is a smooth function with compact support that equals one next to the slab. The result is an admissible trial function for the new profile. After normalisation at the top of the half-space, the mode depends smoothly on $h$, $l$ and $u$ through elementary functions, so the trial function differs from the new mode by $O(\eta)$ in $H^1(0,\infty)$. Let $N$ be taken for the new profile, but with $u$ kept at its old value. At the new mode $N$ equals $M$ times the change of $k^2u$, up to $O(\eta^2)$. Its first variation there is $O(\eta)$, so $N$ at the trial function has the same value up to $O(\eta^2)$. We compute it. The slab contributes $(mw'^2+k^2(m-u)w^2)\eta$. The added term contributes $-2mw'\cdot w'\eta$, by integration by parts and \eqref{ode}, whatever $\zeta$ is. Since $u$ is smooth, the one-sided derivative for $\eta>0$ is enough. The sum is $-k^2\bigl((u-m)w^2+q^2/m\bigr)\eta$, so $M\partial(k^2u)=-k^2((u-m)w^2+q^2/m)$. At the lower end of the upper layer this gives $-k^2\varphi_h$. At the lower end of the lower layer $w=1$, $q=d$, and $u-b+d^2/b=(1-b)(1+d^2/b)$ since $u=1-d^2$. Formula \eqref{fa} follows by integrating $\cos^2$ and $\sin^2$: with $w=A\cos(py)$ one has $w^2+q^2/a^2=A^2(\cos^2py+(x/a)\sin^2py)$ and $\varphi_h=A^2x$.
+\end{proof}
+
+For functions of one variable let $\W(f_1,\dots,f_n)$ be the Wronskian. If $g$ is smooth and positive then $\W(gf_1,\dots,gf_n)=g^n\W(f_1,\dots,f_n)$, and a smooth change of variable with nonzero derivative multiplies $\W$ by a nonzero factor. So a common positive factor and the choice of variable do not affect the zeros of a Wronskian or their multiplicities.
+
+\begin{lemma}\label{rolle}
+Let $\psi_1,\dots,\psi_4$ be smooth on an interval $I$. Suppose that $\psi_1$, $\W(\psi_1,\psi_2)$ and $\W(\psi_1,\psi_2,\psi_3)$ have no zero in $I$, and that $\W(\psi_1,\dots,\psi_4)$ has at most $N$ zeros in $I$. Then every nontrivial linear combination of $\psi_1,\dots,\psi_4$ has at most $N+3$ zeros in $I$. Zeros are counted with multiplicity.
+\end{lemma}
+\begin{proof}
+Let $F=\sum c_i\psi_i$. Divide by $\psi_1$ and differentiate. This removes $c_1$, and by Rolle's theorem the number of zeros drops by at most one. The remaining functions $(\psi_i/\psi_1)'$, $i\ge2$, have the Wronskians $\W(\psi_1,\psi_2,\dots,\psi_j)/\psi_1^{\,j}$, so the step can be repeated. After three steps the function is $c_4\,\W(\psi_1,\dots,\psi_4)\W(\psi_1,\psi_2)/\W(\psi_1,\psi_2,\psi_3)^2$. If $c_4\ne0$ it has at most $N$ zeros, and $F$ has at most $N+3$. If $c_4=0$, let $c_j$ be the last nonzero coefficient. After $j-1$ steps the function is $c_j$ times a function without zeros, so $F$ has at most $j-1\le2$ zeros.
+\end{proof}
+
+Set $\kappa=k^2$. By Lemma~\ref{low} below, the functions $\partial_iu/\kappa$, $i\in\{a,b,h,l\}$, are smooth in $\kappa\in[0,\infty)$. For $\{\chi,\chi'\}=\{a,b\}$ let
+\[
+\W_2=\W(\partial_lu,\partial_hu),\quad \W_3=\W(\partial_lu,\partial_hu,\partial_\chi u),\quad \W_4=\W(\partial_lu,\partial_hu,\partial_\chi u,\partial_{\chi'}u),
+\]
+all divided by the power of $\kappa$ that corresponds to the factor $1/\kappa$ in each function, and with derivatives in $\kappa$.
+
+\begin{condition}\label{H}
+For one choice of $\chi$, $\W_2$ and $\W_3$ have no zero on $0\le\kappa<\infty$, and $\W_4$ has at most two zeros there, counted with multiplicity.
+\end{condition}
+
+The first function, $\partial_lu/\kappa$, never vanishes on $[0,\infty)$, by Lemmas~\ref{sens} and \ref{low}.
+
+\section{From sensitivities to nearby pairs}\label{sec:pairs}
+
+\begin{proposition}\label{local}
+If Condition~\ref{H} holds at a profile $P_0$, then $P_0$ has a neighbourhood $U$ such that $c_Q-c_P$ has at most five zeros, with multiplicity, for all distinct $P,Q\in U$.
+\end{proposition}
+
+Let $U$ be convex, $P\ne Q$ in $U$, $\Delta=Q-P$, $P_\sigma=P+\sigma\Delta$. Then
+\begin{equation}\label{avg}
+u(k;Q)-u(k;P)=\sum_i\Delta_i\Psi_i(k),\qquad \Psi_i(k)=\int_0^1\partial_iu(k;P_\sigma)\,d\sigma .
+\end{equation}
+We show that if $U$ is small, then for all $P,Q\in U$ the functions $\Psi_l,\Psi_h,\Psi_\chi,\Psi_{\chi'}$ satisfy the assumptions of Lemma~\ref{rolle} on $(0,\infty)$ with $N=2$. With Lemma~\ref{count} this proves the proposition.
+
+\subsection{Bounded wavenumbers}
+\begin{lemma}\label{low}
+The functions $\partial_iu/\kappa$ extend smoothly to $\kappa=0$, jointly in $\kappa$ and $P$. There, and for all $\kappa\geq 0$, they equal $\pm\varphi_i$ times one common smooth positive function.
+\end{lemma}
+\begin{proof}
+Put $d=kv$, so $u=1-\kappa v^2$. Written in $(\kappa,v)$ and divided by $k$, the secular equation is analytic near $\kappa=0$. At $\kappa=0$ we have $u=1$, $w_1=1$, $q_1/k=v-(1-b)l$, and the equation reads $(1-a)h=v-(1-b)l$. Its derivative in $v$ is not zero, so there is an analytic branch $v(\kappa,P)$ with $v(0,P)=(1-a)h+(1-b)l>0$. For small $\kappa>0$ this branch has $p$ small and $w>0$ throughout, since $w_1$ is near $1$. So it is the fundamental mode, and $\partial_iu/\kappa=-\partial_i(v^2)$ is smooth up to $\kappa=0$. The half-space contributes $1/(2kd)=1/(2\kappa v)$ to $M$, so $\kappa M=\kappa\int_{\rm layers}w^2+1/(2v)$ is smooth and positive for $\kappa\ge0$. The common function is $1/(\kappa M)$, by Lemma~\ref{sens}.
+\end{proof}
+
+Fix $\kappa_2<\infty$. As $U$ shrinks to $P_0$, the functions $\Psi_i/\kappa$ converge to $\partial_iu(\cdot;P_0)/\kappa$ in $C^m([0,\kappa_2])$ for every $m$, uniformly in $P,Q\in U$. So their Wronskians of orders one to three keep having no zero on $[0,\kappa_2]$ when $U$ is small. The number of zeros of the fourth, with multiplicity, does not increase: near a zero of multiplicity $m$ of the limit the $m$-th derivative stays away from zero, which leaves at most $m$ zeros there, and elsewhere the function stays away from zero.
+
+\subsection{Large wavenumbers}
+\begin{lemma}\label{high}
+For every profile $P_0$ there are a convex neighbourhood $U_0$ and $k_0$ such that for all $P,Q\in U_0$ the functions
+\[
+\Psi_l,\quad \W(\Psi_l,\Psi_h),\quad \W(\Psi_l,\Psi_h,\Psi_a),\quad \W(\Psi_l,\Psi_h,\Psi_b),\quad \W(\Psi_l,\Psi_h,\Psi_a,\Psi_b)
+\]
+have no zero on $[k_0,\infty)$.
+\end{lemma}
+\begin{proof}
+All statements below are uniform for $P$ in a small neighbourhood of $P_0$. Let $z=1/k$, and let $n$ in $z^{-n}$ denote exponents that may change from line to line.
+
+\emph{Structure of $u$.} From $p<\pi/2$ we get $0<u-a<a\pi^2z^2/(4h^2)$, so $u\to a<b$ as $z\to0$. Let
+\[
+r=\frac{q_1}{w_1},\qquad \eps=\frac{r-B}{r+B},\qquad T=\frac{klB}{b}.
+\]
+By \eqref{lower},
+\begin{equation}\label{eps}
+\eps=\frac{d-B}{d+B}\,e^{-2T},\qquad r=B\,\frac{1+\eps}{1-\eps}.
+\end{equation}
+Here $d>B$, because $d^2-B^2=1-u-b(b-u)=(1-b)(1+b-u)>0$. The secular equation is $\tan p=rh/(apz)$ with $r\to r_0:=\sqrt{b(b-a)}>0$. So $\tan p\to\infty$ and $p\to\pi/2$. Considered as an equation for $p$ with $z$ and $\eps$ as independent parameters, it is analytic near $(p,z,\eps)=(\pi/2,0,0)$ when written as $apz\sin p=rh\cos p$, and has a nonzero derivative in $p$. Hence $u=\hat U(z,\eps;P)$ with $\hat U$ analytic near $(0,0;P_0)$, and for $\hat U$ the value of $l$ is irrelevant. Let $u^*(z;P)=\hat U(z,0;P)$. From $p=\frac\pi2-\frac{\pi a}{2hr_0}z+O(z^2)$ and $u-a=ap^2z^2/h^2$,
+\begin{equation}\label{ustar}
+u^*=a+\frac{a\pi^2}{4h^2}z^2+\beta z^3+O(z^4),\qquad \beta=-\frac{\pi^2a^2}{2h^3r_0}.
+\end{equation}
+Since $u^*$ is analytic in $(z,P)$, it may be differentiated term by term:
+\begin{equation}\label{alg}
+\partial_au^*=1+O(z^2),\quad \partial_hu^*=c_hz^2+O(z^3),\quad \partial_bu^*=c_bz^3+O(z^4),
+\end{equation}
+with $c_h=-a\pi^2/(2h^3)<0$ and $c_b=\partial_b\beta>0$, as $r_0$ increases with $b$.
+
+\emph{Exponentially small terms.} Let $\theta(P)=l\sqrt{b(b-a)}/b$ and fix $\theta'\in(0,\theta(P_0))$. Equation \eqref{eps} has the form $\eps=\mathcal E(u,z,P)$, where $\mathcal E$ and each of its derivatives are bounded by $z^{-n}e^{-2\theta'k}$ near $u=a$. Together with $u=\hat U(z,\eps;P)$ it determines $\eps$ implicitly. Differentiating, $\partial\eps=(\partial\mathcal E+\mathcal E_u\partial\hat U)/(1-\mathcal E_u\hat U_\eps)$, where the denominator tends to one, and by induction every derivative of $\eps$ in $(z,P)$ is $O(z^{-n}e^{-2\theta'k})$. The same then holds for $u-u^*$. In particular $\eps$ extends to a smooth function of $(z,P)$ that is flat at $z=0$.
+
+As $u-a=O(z^2)$, $T=\theta(P)k+z\,T_1$ with $T_1$ smooth in $(z,P)$ up to $z=0$. Next, $\partial_lu=\hat U_\eps\,\partial_l\eps$. By \eqref{eps}, $\partial_l\eps=-\frac{2B}{bz}\,\eps\,(1+\text{flat})$. Replacing $r_0$ by $r_0(1+2\eps)$ in \eqref{ustar} to first order in $\eps$ shows $\hat U_\eps(z,0;P)=2r_0\partial_{r_0}\beta\,z^3+O(z^4)$ with $\partial_{r_0}\beta>0$. Therefore
+\begin{equation}\label{expcol}
+\partial_lu=-e^{-2\theta(P)k}z^2g(z;P),
+\end{equation}
+with $g$ smooth in $(z,P)$ up to $z=0$ and $g(0;P)>0$.
+
+\emph{The exponential column.} Let primes and $(j)$ denote derivatives in $k$; note $d/dk=-z^2d/dz$. By \eqref{expcol},
+\[
+m_j:=\frac{\Psi_l^{(j)}}{\Psi_l}=\int_0^1(-2\theta(P_\sigma))^j\,d\nu(\sigma)+O(z),
+\]
+where $\nu$ is the probability measure on $[0,1]$ with density proportional to $e^{-2\theta(P_\sigma)k}g(z;P_\sigma)$. This holds whatever the size of $k|P-Q|$. Let $\theta_0=\theta(P_0)$. All $\theta(P_\sigma)$ are close to $\theta_0$, so $m_j$ is as close to $(-2\theta_0)^j$ as we like if $U_0$ is small and $k_0$ is large. Also $\Psi_l<0$.
+
+\emph{The other columns.} Let $\alpha_i=\int_0^1\partial_iu^*(\cdot;P_\sigma)\,d\sigma$ for $i=a,b,h$. These are analytic in $z$ and have expansions \eqref{alg} with leading coefficients close to $1,c_b,c_h$ at $P_0$. The differences $\Psi_i-\alpha_i$ and their derivatives are $O(z^{-n}e^{-2\theta'k})$ and change the expressions below by terms of this size. The derivative of $z^j$ in $k$ is $-jz^{j+1}$, which gains a factor $z$. We expand the Wronskians along the first column, after division by $\Psi_l$, which leaves the entries $1,m_1,m_2,m_3$. In what follows $o(1)$ means: arbitrarily small when $U_0$ is small and $k_0$ is large.
+\begin{itemize}
+\item $\W(\Psi_l,\Psi_h)/\Psi_l=\Psi_h'-m_1\Psi_h=2\theta_0c_hz^2(1+o(1))$.
+\item $\W(\alpha_h,\alpha_a)=\alpha_h\alpha_a'-\alpha_h'\alpha_a=2c_hz^3(1+o(1))$, while $\alpha_h\alpha_a''-\alpha_h''\alpha_a=O(z^4)$ and $\alpha_h'\alpha_a''-\alpha_h''\alpha_a'=O(z^7)$. So $\W(\Psi_l,\Psi_h,\Psi_a)/\Psi_l=m_2\W(\alpha_h,\alpha_a)+O(z^4)=8\theta_0^2c_hz^3(1+o(1))$.
+\item $\W(\alpha_h,\alpha_b)=-c_hc_bz^6(1+o(1))$, while $\alpha_h\alpha_b''-\alpha_h''\alpha_b=O(z^7)$ and $\alpha_h'\alpha_b''-\alpha_h''\alpha_b'=O(z^8)$. So $\W(\Psi_l,\Psi_h,\Psi_b)/\Psi_l=-4\theta_0^2c_hc_bz^6(1+o(1))$.
+\item For the fourth order, add constant multiples of $\alpha_h,\alpha_b$ to $\alpha_a$ and of $\alpha_b$ to $\alpha_h$. This does not change the Wronskian and achieves
+\[
+\alpha_a=\bar\alpha_a+O(z^4),\qquad \alpha_h=\bar\alpha_hz^2+O(z^4),\qquad \alpha_b=\bar\alpha_bz^3+O(z^4),
+\]
+with constants close to $1,c_h,c_b$. As $\W(1,z^2,z^3)=(-2z^3)(12z^5)-(6z^4)(-3z^4)=-6z^8$, we get $\W(\alpha_h,\alpha_a,\alpha_b)=6c_hc_bz^8(1+o(1))$. The minors that omit another row than the last contain more derivatives and are $O(z^9)$. So $\W(\Psi_l,\Psi_h,\Psi_a,\Psi_b)/\Psi_l=-m_3\W(\alpha_h,\alpha_a,\alpha_b)+O(z^9)=48\theta_0^3c_hc_bz^8(1+o(1))$.
+\end{itemize}
+All leading coefficients are nonzero.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{local}]
+Take $U_0,k_0$ from Lemma~\ref{high}. Apply the argument after Lemma~\ref{low} with $\kappa_2=k_0^2$ and choose $U\subset U_0$ accordingly. On $(0,k_0]$ the Wronskians of $\Psi_l,\Psi_h,\Psi_\chi,\Psi_{\chi'}$ of orders one to three have no zero, and the fourth has at most two. On $[k_0,\infty)$ none of them has a zero. Lemma~\ref{rolle} with $N=2$ applies to \eqref{avg}, since $\Delta\neq0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} and Corollary~\ref{cor}, assuming Condition~\ref{H} on $K$]
+The first statement of the theorem is Proposition~\ref{local}. If no $\delta$ existed, there would be $P_n\in K$ with $h=1$ and $Q_n\ne P_n$ with $|P_n-Q_n|\to0$ and more than five zeros. The set $K\cap\{h=1\}$ is compact, so a subsequence of $P_n$ converges to some $P_0\in K$. Then $P_n,Q_n$ both enter the neighbourhood $U$ of $P_0$, a contradiction.
+
+For the corollary, let $\gamma$ be in the kernel of the derivative. At fixed $\omega$ the derivative of $c_P(\omega)$ in direction $\gamma$ is a positive multiple of $\sum\gamma_i\partial_iu$ at $k=k_P(\omega)$, by \eqref{dom}. So this combination has six zeros, and Lemma~\ref{rolle} with $N=2$ gives $\gamma=0$. Injectivity on $U$ is the first statement of the theorem.
+\end{proof}
+
+\section{Verification of Condition \ref{H} on $K$}\label{sec:comp}
+
+Multiplying $h,l$ by one positive constant only rescales $k$ and multiplies $\partial_hu,\partial_lu$ by constants, so it does not affect Condition~\ref{H}. We take $h=1$. By Lemmas~\ref{sens} and \ref{low} we may replace the four sensitivities by $\varphi_l,\varphi_h,\varphi_a,\varphi_b$, and then divide by $\varphi_h$. With
+\[
+f_l=\varphi_l/\varphi_h,\qquad f_a=\varphi_a/\varphi_h,\qquad f_b=\varphi_b/\varphi_h
+\]
+the Wronskians become, up to sign and positive factors,
+\begin{equation}\label{wr}
+W_2=f_l',\qquad W_{3}=f_l'f_\chi''-f_l''f_\chi',\qquad W_4=\det\begin{pmatrix}f_l'&f_l''&f_l'''\\ f_a'&f_a''&f_a'''\\ f_b'&f_b''&f_b'''\end{pmatrix}.
+\end{equation}
+Here primes are derivatives in whatever variable is used on the piece of the $k$-axis at hand. Passing from $k$ to $1/k$ changes the sign of $W_2$ and $W_3$ and keeps that of $W_4$.
+
+The box $[\frac1{20},\frac15]\times[\frac14,\frac12]\times[\frac15,\frac35]$ of parameters $(a,b,l)$ is divided into smaller boxes $\mathcal Q$. For each $\mathcal Q$ the program verifies Condition~\ref{H} for all $P\in\mathcal Q$. The $k$-axis is covered by three charts:
+\begin{itemize}
+\item \textsc{low}: $\kappa=k^2\in[0,\kappa_s]$ with $\kappa_s=0.45^2$. The unknown is $v=d/k$, and everything is regular at $\kappa=0$.
+\item \textsc{high}: $z=1/k\in[z_1,\kappa_s^{-1/2}]$. The unknown is $s=p^2$. If $u<b$ and $T$ is not small, the factor $e^T$ is taken out of $(w,q)$ and $E=e^{-2T}$ is carried as a separate factor of $f_l$. This only avoids cancellation.
+\item \textsc{tail}: $z\in(0,z_1]$, where $z_1$ depends on $\mathcal Q$; see Section~\ref{sec:tail}.
+\end{itemize}
+
+\subsection{Arithmetic}
+Real numbers are enclosed by intervals given by a midpoint and a radius in IEEE double precision. Each operation adds a bound for its rounding error, namely $2.3\cdot10^{-16}$ relative to the midpoint, which is more than twice the unit roundoff $2^{-53}$; radii are rounded up by a safety factor. Numbers too large or too small for these bounds are rejected, and a small absolute term covers underflow. In the enclosures only $+,-,\times,/$ and the square root are taken from the processor. Other library functions are used only for initial guesses, for choosing the subdivision, and for rounding a number down to an integer, which is exact. The functions $\sin,\cos,\exp$ are summed from their series with explicit remainders. A function of $(a,b,l)$ and the chart variable $y$ on a product cell is represented by a Taylor model \cite{MB}, that is a polynomial of degree five in the four scaled variables and a bound for the remainder. Derivatives in $y$ come from truncated power series in $y$ with Taylor models as coefficients.
+
+\subsection{One cell}\label{sec:cell}
+A cell is $\mathcal Q'\times J$ with $\mathcal Q'\subset\mathcal Q$ and an interval $J$ of the chart variable.
+\begin{enumerate}
+\item A polynomial approximation $v_0$ of the root of the secular function $\Phi$ is computed. If $|\Phi(v_0)|\le\delta_0$ and $|\Phi_v|\ge\mu>0$ for $|v-v_0|\le R$ on the whole cell, and $\delta_0/\mu<R$, then there is exactly one root with $|v-v_0|\le R$, and $|v-v_0|\le\delta_0/\mu$.
+\item It is checked that $s<\pi^2/4$, $w_1>0$, $q_1>0$ (in \textsc{low} $q_1/k>0$, which is regular at $\kappa=0$), $u>a$, that $v>0$ in \textsc{low} and $d>0$ in \textsc{high}, and that the angle $k\,l\sqrt{b(u-b)}/b$ is less than $\pi/2$ if $u>b$. Then $w>0$ in both layers, so for $k>0$ the root belongs to the fundamental mode. (At $\kappa=0$ it is the limit described in Lemma~\ref{low}, by continuity.)
+\item The derivatives of the root in $y$ follow order by order from $\Phi=0$. Then \eqref{wr} and $W_4'$ are enclosed.
+\item The cell is accepted if $W_2\ne0$, $W_3\neq0$ with the same sign of $W_3$ (referred to $k$) as in all other cells of $\mathcal Q$, and one of the following holds: $W_4\ne0$; or $W_4'\neq0$ (or the same for $W_4/E$); or the cell is marked for the test in case (ii) below. Otherwise it is cut in two.
+\end{enumerate}
+
+\subsection{At most two zeros of $W_4$}\label{sec:two}
+Fix $P\in\mathcal Q$. All zeros of $W_4$ lie in cells where $W_4\ne0$ was not certified. Where the factor $E$ has been taken out, the program works with $W_4/E$ instead of $W_4$, up to a positive constant. At a zero of $W_4$ the derivatives of $W_4$ and of $W_4/E$ have the same sign, and only this is used. Among the cells above, call a cell \emph{up} if $W_4$, or $W_4/E$, is certified to have positive derivative in $\kappa$, and \emph{down} if the derivative is certified to be negative. The box $\mathcal Q$ is accepted in two cases.
+\begin{enumerate}
+\item[(i)] There is no marked cell, and all down cells lie on the same side, in $k$, of all up cells.
+\item[(ii)] There is a closed interval $I$ of wavenumbers, contained in the \textsc{low} chart or in the \textsc{high} chart\footnote{For this test the range of the charts may be extended beyond $\kappa_s$.}, with the following properties. All marked cells lie in $I$. No up cell extends beyond the upper end of $I$ and no down cell beyond the lower end. A function $F$ which equals $W_4$ times a positive factor has negative second derivative in the chart variable on $I$. (We take $F=W_4$ in \textsc{low} and $F=z^8W_4$ in \textsc{high}, up to positive constants. Where $W_4/E$ had been computed, it is multiplied by $E$ again.)
+\end{enumerate}
+The mirror case of (ii), with up and down exchanged and $F''>0$, is also allowed. In the run reported below it never occurred.
+
+\begin{lemma}\label{two}
+In both cases $W_4$ has at most two zeros in the \textsc{low} and \textsc{high} charts, counted with multiplicity.
+\end{lemma}
+\begin{proof}
+In case (i) every zero is simple and lies in an up or a down cell. Between two zeros in up cells there is a zero in a down cell, and conversely. Since the up cells and the down cells are separated, there is at most one zero of each kind.
+
+In case (ii) call a zero of type $+$, $-$ or $0$ if the derivative of $W_4$ in $\kappa$ is positive, negative or zero there. On $I$ the type can be read from $F$ and the direction of the chart variable. At $\kappa=0$ only the side $\kappa>0$ is considered. Type $0$ occurs only in $I$, is a double zero, and $W_4<0$ next to it on both sides. Suppose that a zero $y$ of type $-$ or $0$ is followed by another zero, and let $y'>y$ be the next one, in the order of $k$. Then $W_4<0$ between them, so $y'$ has type $+$ or $0$. Zeros of type $-$ do not lie below $I$ and zeros of type $+$ do not lie above $I$. So $y,y'\in I$. But $F(y)=F(y')=0$ and strict concavity give $F>0$ between them, a contradiction. Hence no zero follows a zero of type $-$ or $0$. A zero of type $+$ is followed by one of type $-$, if any. The possible sequences are none, $(+)$, $(-)$, $(0)$ and $(+,-)$, and each has at most two zeros with multiplicity.
+\end{proof}
+
+The strict inequality for $F''$ is stated in the chart variable, which is a monotone function of $k$; this is all that the proof uses.
+
+\subsection{The tail}\label{sec:tail}
+Let $0<z\le z_1$, with $\eps,r,T$ as in \eqref{eps}. The program checks that $u<b$. Write $S=S(s)$, $C=C(s)$, $x=asz^2$, $u=a+x$, $X=x+r^2/a$ and $H=(u-b)+d^2/b$.
+
+\emph{The root.} The secular equation is $G:=aszS-Cr=0$ with $r=B(1+\eps)/(1-\eps)$. Let $e_1<1$ be an upper bound for $e^{-2T}$ for all $z\in(0,z_1]$, all parameters in the box and all $s\le\pi^2/4$. Now take $z\in[0,z_1]$ and $\eps\in[0,e_1]$ as independent parameters. An interval Newton step gives exactly one zero $s(z,\eps)$ of $G$ in an explicit interval $\Sigma\subset(0,\pi^2)$, and $\partial_sG\neq0$ on $\Sigma$ for all these $z,\eps$. At $z=0$ we have $\partial_sG=-rC'(s)=rS(s)/2>0$, so $\partial_sG>0$ throughout. By the implicit function theorem $s(z,\eps)$ is analytic. For the rest of this paragraph let $z>0$. Let $\Sigma'=\Sigma\cap(0,\pi^2/4]$. At $s=\pi^2/4$ we have $S>0$, $C=0$ and $G>0$, and for $s$ in $\Sigma$ above $\pi^2/4$ we have $S>0$, $C<0$ and $G>0$. So the zero lies in $\Sigma'$, $G<0$ at the lower end of $\Sigma'$ and $G>0$ at its upper end, for all these $\eps$. For the mode, $\eps=\eps(s,z)$ is given by \eqref{eps} and lies in $[0,e_1]$ for $s\in\Sigma'$. By continuity $G(s,z,\eps(s,z))$ has a zero in $\Sigma'$. It satisfies $p\leq\pi/2$, and in fact $p<\pi/2$ since $G>0$ at $\pi^2/4$; also $u<b$ and $w_1,q_1>0$. So it belongs to the fundamental mode, which is unique. By uniqueness in $\Sigma$, the mode has $s=s(z,\eps)$ with its own value of $\eps$. From here on $s$ denotes the function $s(z,\eps)$, and $x,u,r,B,d,S,C,X,H$ are functions of $(z,\eps)$ through it.
+
+\emph{The ratios.} In the lower layer $q^2-B^2w^2$ is constant. This gives $w_1^{-2}=4\eps B^2/\bigl((1-\eps)^2(1-b)(1+b-u)\bigr)$, and
+\begin{align*}
+f_l&=\eps A, & A&=\frac{4B^2}{b(1-\eps)^2X},\\
+f_a&=z^{-2}F_0, & F_0&=\frac{u+(a-x)SC}{2a^2s},\\
+f_b&=zF_2+\eps YA, & F_2&=\frac{(2b-u)\,r}{2b(b-u)X},\qquad Y=\frac{ul}{2b(u-b)}+\frac{(2b-u)\,z\,d}{2b(u-b)H}.
+\end{align*}
+The functions $A,F_0,F_2,Y$ are analytic in $(z,\eps)$ on a neighbourhood of $[0,z_1]\times[0,e_1]$. The program encloses their Taylor coefficients at all points of this rectangle and for all parameters in the box.
+
+\emph{Derivatives in $k$.} Define $\xi$ by $d\eps/dk=\eps\xi$. Differentiating \eqref{eps} and $G=0$ gives a linear equation for $\xi$. The program checks that its coefficient has no zero, so $\xi$ is analytic in $(z,\eps)$. On functions of $(z,\eps)$, $d/dk$ acts as $D=\eps\xi\,\partial_\eps-z^2\partial_z$. Let
+\begin{align*}
+&\lambda_1=\xi+DA/A,\quad \lambda_2=\lambda_1^2+D\lambda_1,\quad \lambda_3=\lambda_1\lambda_2+D\lambda_2,\\
+&n_1=\lambda_1Y+DY,\quad n_2=\lambda_1n_1+Dn_1,\quad n_3=\lambda_1n_2+Dn_2,\\
+&A_1=2F_0-z\partial_zF_0,\quad A_2=A_1-z\partial_zA_1,\quad A_3=-\partial_zA_2,\\
+&B_1=-F_2-z\partial_zF_2,\quad B_2=-2B_1-z\partial_zB_1,\quad B_3=-3B_2-z\partial_zB_2,
+\end{align*}
+and, with $\mathcal R[\pi,\rho;j]=\xi\partial_\eps\pi+jz\rho-z^2\partial_z\rho+\xi\rho+\eps\xi\partial_\eps\rho$,
+\begin{align*}
+&\rho_1=\xi\partial_\eps F_0,\quad \rho_2=\mathcal R[zA_1,\rho_1;2],\quad \rho_3=\mathcal R[z^2A_2,\rho_2;2],\\
+&\sigma_1=\xi\partial_\eps(zF_2),\quad \sigma_2=\mathcal R[z^2B_1,\sigma_1;0],\quad \sigma_3=\mathcal R[z^3B_2,\sigma_2;0],\qquad \delta_j=An_j+\sigma_j .
+\end{align*}
+Then $f_l^{(j)}=\eps A\lambda_j$, $f_b^{(j)}=z^{j+1}B_j+\eps\delta_j$ and
+\[
+f_a'=z^{-1}A_1+\eps z^{-2}\rho_1,\quad f_a''=A_2+\eps z^{-2}\rho_2,\quad f_a'''=z^2A_3+\eps z^{-2}\rho_3 .
+\]
+All these identities follow by induction from the product rule; $\mathcal R$ collects the terms that contain $\eps$.
+
+\emph{Error bound.} Let $\bar\lambda,\bar A,\bar B,\bar\rho,\bar\delta$ be upper bounds for $|\lambda_j|,|A_j|,|B_j|,|\rho_j|,|\delta_j|$, $j=1,2,3$. For $z\le1$,
+\begin{align*}
+\frac{W_4}{\eps Az^2}&=\lambda_1(z^2A_2B_3-z^3A_3B_2)-\lambda_2(zA_1B_3-z^2A_3B_1)+\lambda_3(A_1B_2-A_2B_1)+e,\\
+|e|&\le 6\bar\lambda\bigl(\bar A\bar\delta\,\eps z^{-3}+\bar\rho\bar B\,\eps z^{-2}+\bar\rho\bar\delta\,\eps^2z^{-4}\bigr).
+\end{align*}
+Similarly $W_2=\eps A\lambda_1$, and $W_3$ equals $\eps A$ times
+\begin{align*}
+&z^{-1}\bigl(z\lambda_1A_2-\lambda_2A_1+e'\bigr),\quad |e'|\le2\bar\lambda\bar\rho\,\eps z^{-1}&&(\chi=a),\\
+&z^{2}\bigl(z\lambda_1B_2-\lambda_2B_1+e''\bigr),\quad |e''|\le2\bar\lambda\bar\delta\,\eps z^{-2}&&(\chi=b).
+\end{align*}
+We have $\eps\le e^{-2T}\le e^{-2T_*}$, where $T_*=lB_*/(bz)$ and $B_*$ is the minimum of $B$ on the box. The program checks $2T_*>6$ at $z=z_1$. Then $e^{-2T_*}z^{-j}$ increases in $z$ for $j\le4$, so its value at $z_1$ bounds $\eps z^{-j}$ for all $z\le z_1$. The box $\mathcal Q$ is accepted if $\lambda_1$, the bracket for the chosen $W_3$ and the bracket for $W_4$ are bounded away from zero for all $z\in(0,z_1]$. In particular $W_4$ has no zero in the tail. The sign of $W_3$ is compared with the other charts.
+
+\subsection{Outcome}
+The region was cut into $13\times10\times8=1040$ parts, which were bisected further where needed. All were verified, with 3577 boxes $\mathcal Q$ in total. The program evaluated 2\,163\,303 cells. This includes cells that were cut later, cells of boxes that were later bisected, and the test in case (ii). In every box $\chi=a$ was used, so $\W(\partial_lu,\partial_hu,\partial_au)$ has no zero for any profile in $K$. Case (ii) of Section~\ref{sec:two} was used in 1959 boxes. The run took about 50 minutes on four processor cores. A second program reads the logs. It confirms that the accepted boxes tile the region and that the recorded ranges of the up, down and marked cells and the interval $I$ are placed as case (i) or (ii) requires. It does not repeat the computation in the boxes; in particular it takes the signs of the derivatives and of $F''$ from the first program. This proves Condition~\ref{H} on $K$ and completes the proof of Theorem~\ref{main} and Corollary~\ref{cor}.
+
+\begin{remark}
+The third Wronskian without zeros is not always the one with $\chi=a$. In floating-point tests $\W(\partial_lu,\partial_hu,\partial_au)$ changes sign for some profiles outside $K$ with small $a$ and large $l/h$, and then $\W(\partial_lu,\partial_hu,\partial_bu)$ did not.
+\end{remark}
+
+\section{Five coincidences: proof of Theorem \ref{sharp}}\label{sec:sharp}
+Let $L(k)=\sum_i\gamma_i\partial_iu(k;P_0)$. By Lemma~\ref{sens}, $L$ has the sign of
+\[
+\frac{ML}{\varphi_h}=\gamma_af_a+\gamma_bf_b-\gamma_h-\gamma_lf_l ,
+\]
+where $\gamma=(\gamma_a,\gamma_b,\gamma_h,\gamma_l)$. Ball arithmetic with 60 decimal digits (Arb \cite{Arb}) gives the values in Table~\ref{tab}. Before evaluating, the root $u$ is enclosed by a sign change of the secular function inside the range where $p<\pi/2$, $w_1,q_1>0$ and, if $u>b$, the angle $kl\sqrt{b(u-b)}/b$ is less than $\pi/2$. As in Section~\ref{sec:cell}, a root there belongs to the fundamental mode.
+
+\begin{table}[ht]\centering
+\begin{tabular}{lrrrrrr}\toprule
+$k$ & 0.15 & 0.79 & 1.11 & 1.60 & 2.23 & 30\\\midrule
+$ML/\varphi_h$ & $-3.58\cdot10^{-2}$ & $6.77\cdot10^{-6}$ & $-1.97\cdot10^{-5}$ & $8.35\cdot10^{-6}$ & $-3.08\cdot10^{-5}$ & $3.24$\\\bottomrule
+\end{tabular}
+\caption{Values at $P_0$, truncated. The error radii are below $10^{-34}$.}\label{tab}
+\end{table}
+
+The signs alternate, so $L$ changes sign at least five times. As $t\to0$,
+\[
+\frac{u(k;P_0+t\gamma)-u(k;P_0-t\gamma)}{2t}\to L(k)
+\]
+at each of the six wavenumbers. For small $t>0$ the difference therefore has at least five zeros in $k$, and by Theorem~\ref{main} it has exactly five. Lemma~\ref{count} transfers this to frequencies. For $t=10^{-3}$ the program encloses $u(k;P_0+t\gamma)$ and $u(k;P_0-t\gamma)$ at the six wavenumbers and finds the same alternating signs. \qed
+
+\section{Verification}\label{sec:ver}
+\subsection{What is computer-assisted}
+The proof uses the computer for Condition~\ref{H} on $K$ and for the signs in Section~\ref{sec:sharp}. Apart from the facts quoted next, the rest is written out above. There is no formal (Lean) proof. We take from \cite[Section 2]{ZC2} that $u$ is a smooth function of $(k,P)$ with values in $(a,1)$ and that the fundamental mode is unique; the proofs of these facts are not repeated. The first computation relies on the correctness of the C++ code, of the compiler, and of double-precision arithmetic according to the IEEE standard. The subdivision of the $k$-axis uses a library function, and the program checks that the pieces overlap. That the boxes cover the region is checked by a separate Python program. The second computation relies on the library Arb, used through python-flint.
+
+\subsection{Numerical experiments}
+The following floating-point and high-precision experiments are not part of the proof.
+\begin{itemize}
+\item A program that uses other formulas for the integrals and power series in ball arithmetic evaluated $W_2,W_3,W_4$ at 200 random profiles of $K$ and 76 wavenumbers each. $W_2$ and $W_3$ kept their signs and $W_4$ had at most two sign changes. In the boxes of case (i) the positions of the sign changes agreed with the logs.
+\item A second check used only the secular equation, with finite differences for the sensitivities and contour integrals for the derivatives in $k$. It compared $W_2$, $W_3$, $W_4$, $W_4'$ and $F''$ at a random point of each of 700 random cells, and the tail quantities in 100 random boxes. All values lay in the computed enclosures. When one sign in the program was changed on purpose, 39 of 60 cells failed, so the check does detect errors.
+\item The whole computation was run twice, the first time before the protection against overflow and underflow described in Section~\ref{sec:comp} was complete. The results agree in all boxes.
+\item We took $1000$ random profiles with parameter ratios spread over three decades, most of them outside $K$, and a grid of 48 wavenumbers. On the grid the sign pattern required by Condition~\ref{H} was seen for all of them: $W_2$ did not change sign, $W_4$ changed sign at most twice, and $W_3$ did not change sign for at least one choice of $\chi$.
+\item In searches over pairs that are far apart we found no pair with more than five coincidences. This suggests that the answer to the question of PC-90966 is negative, but we have no proof.
+\end{itemize}
+
+\subsection{Code}
+The programs of both computations, the logs of all boxes, the programs of the experiments and their outputs accompany the paper.
+
+\section*{Human and AI contributions}
+The author asked an AI system to select a problem that corresponds to an open problem of Physics Commons, chose to work on the local version of the problem, and chose to prove it first in an explicit parameter region by a computer-assisted proof. The selection of the problem, the mathematics, the programs, the literature search and the text were produced by Claude Opus 5.6 (Anthropic), used through Claude Code. A working version of the proof and the programs were reviewed by the same model in a separate session, which rederived the main steps and wrote the second check of Section~\ref{sec:ver}. This review found no error in the theorems. It found several steps whose reasons were missing, among them the multiplicities in Lemma~\ref{count}, the identification of the fundamental mode in the tail and the end points in Lemma~\ref{two}. These have been added. The first version of this paper was then examined line by line by a new session of the same model that was not told its origin. It found no counterexample to the theorems and a number of incomplete or inaccurate statements. The corrected version was examined in the same way by another new session. It found no error that affects the theorems and five small gaps, which have been filled. A stress test of the paper and the programs by Codex (GPT-6.3 Astra Light, OpenAI) followed. It found no counterexample. It found a wrong symbol in the formula for $W_3$ in the tail and a division routine whose error bound failed when an intermediate product overflowed. Both were corrected. A further new session of Claude then examined the changes. It found no error that affects the theorems, and a similar weakness of the multiplication routine for extremely small numbers, which was also corrected. The computation reported here was run after these corrections. The author has not checked the proofs, the programs or the text of this version. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Dalton} D. R. Dalton, M. A. Slawinski, P. Stachura, T. Stanoev, Sensitivity of Love and quasi-Rayleigh waves to model parameters, preprint, \href{https://arxiv.org/abs/1703.10944}{arXiv:1703.10944} (2017).
+\bibitem{HGIR} M. V. de Hoop, J. Garnier, A. Iantchenko, J. Ricaud, Inverse problem for Love waves in a layered, elastic half-space, Inverse Problems 40 (2024), 045013. \href{https://arxiv.org/abs/2302.08173}{arXiv:2302.08173}.
+\bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, preprint, \href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831} (2016).
+\bibitem{Ma} Y. Ma, Explicit worst-case sampling bounds for two-layer fundamental Love waves, Physics Commons, issue 12469 (2026). \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/12469}{github.com/OpenRSI-Foundation/physics-commons/issues/12469}.
+\bibitem{MB} K. Makino, M. Berz, Taylor models and other validated functional inclusion methods, Int. J. Pure Appl. Math. 6 (2003), 239--312.
+\bibitem{PC} Physics Commons, problem PC-90966, Can two distinct two-layer seismic profiles have the same fundamental Love-wave speeds at six frequencies?, OpenRSI Foundation (2026). \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-090966/}{openrsi.foundation/openrsi-physics/commons/p/PC-090966}.
+\bibitem{Xie} Z. Xie, Five Love-wave coincidences are locally sharp near a vanishing second layer, Physics Commons, issue 15360 (2026). \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15360}{github.com/OpenRSI-Foundation/physics-commons/issues/15360}.
+\bibitem{ZC1} X. Zhang, Z. Cui, How many samples identify two seismic layers?, supporting note to Physics Commons, issue 8635 (2026). \href{https://github.com/DelicateNorman/love-curves/blob/00ace72d9750ac74090a41844a398927298ae1d7/proof.md}{github.com/DelicateNorman/love-curves}.
+\bibitem{ZC2} X. Zhang, Z. Cui, A single-crossing criterion and two-frequency recovery for fundamental Love waves, Physics Commons, issue 9680 (2026). \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9680}{github.com/OpenRSI-Foundation/physics-commons/issues/9680}.
+\end{thebibliography}
+\end{document}
